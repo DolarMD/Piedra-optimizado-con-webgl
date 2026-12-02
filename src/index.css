@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #1e2d24;
+    font-family: "Pixelify Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-panel {
+  background-color: #f4e7c8;
+  border: 3px solid #3c281a;
+  box-shadow:
+    inset 0 0 0 3px #c89d66,
+    0 6px 0 #26180f;
+}
+
+.pixel-panel-dark {
+  background-color: #3d281b;
+  border: 3px solid #1f130c;
+  box-shadow:
+    inset 0 0 0 2px #7c5234,
+    0 4px 0 #160d08;
+}
+
+.pixel-btn {
+  border: 3px solid #24170e;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 4px 0 #1f130c;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #1f130c;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.88;
+  cursor: not-allowed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.game-shell-container {
+  container-type: size;
+  container-name: game-shell;
+}
+
+.inv-modal-panel {
+  width: 100%;
+  max-width: 356px;
+  height: min(88%, 468px);
+  max-height: min(88%, 468px);
+}
+
+.wb-modal-panel {
+  width: 100%;
+  max-width: 56rem;
+  height: min(92%, 520px);
+  max-height: min(92%, 520px);
+}
+
+.furnace-modal-panel {
+  width: 100%;
+  max-width: 42rem;
+  max-height: min(92%, 480px);
+}
+
+.chest-modal-panel {
+  width: 100%;
+  max-width: 38rem;
+  max-height: min(92%, 480px);
+}
+
+.inv-unified-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.inv-col-body,
+.inv-col-craft,
+.wb-col-left,
+.wb-col-right {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-height: 0;
+  gap: 0.3rem;
+}
+
+.inv-col-body,
+.wb-col-left {
+  justify-content: space-between;
+}
+
+.inv-col-scroll,
+.wb-col-scroll {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-height: 0;
+  gap: 0.35rem;
+  overflow-y: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-right: 0.125rem;
+}
+
+.inv-col-scroll > *,
+.wb-col-scroll > * {
+  flex-shrink: 0;
+}
+
+.inv-slot-grid-align {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.inv-recipe-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.wb-recipe-scroll {
+  flex: 1 1 0%;
+  min-height: 112px;
+  max-height: 240px;
+  overflow-y: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.inv-col-scroll button,
+.inv-recipe-scroll button,
+.wb-col-scroll button,
+.wb-recipe-scroll button,
+.wb-body-grid button,
+.furnace-body-grid button,
+.chest-body-grid button,
+.pet-body-grid button {
+  touch-action: pan-x pan-y;
+}
+
+.inv-recipe-cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.wb-recipe-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.inv-slot-size {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.inv-slot-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.inv-portrait-size {
+  width: 3.25rem;
+  height: 4rem;
+}
+
+.inv-accessories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.inv-mobile-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.inv-wide-tabs {
+  display: none;
+}
+
+@container game-shell (max-width: 539px) {
+  .inv-hide-narrow {
+    display: none !important;
+  }
+}
+
+.wb-body-grid,
+.furnace-body-grid,
+.chest-body-grid,
+.pet-body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+  overflow-y: auto;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.chest-body-grid > *,
+.furnace-body-grid > *,
+.pet-body-grid > * {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.chest-body-grid .overflow-y-auto > *,
+.furnace-body-grid .overflow-y-auto > *,
+.pet-body-grid .overflow-y-auto > * {
+  flex-shrink: 0;
+}
+
+@container game-shell (max-width: 539px) {
+  .pet-body-grid {
+    align-content: start;
+  }
+
+  .pet-body-grid > div {
+    overflow: visible;
+    min-height: auto;
+  }
+}
+
+@container game-shell (min-width: 540px) {
+  .inv-modal-panel {
+    max-width: 556px;
+  }
+
+  .inv-unified-grid {
+    display: grid;
+    grid-template-columns: 224px 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0.5rem;
+    overflow: hidden;
+  }
+
+  .inv-mobile-tabs {
+    display: none;
+  }
+
+  .inv-wide-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .inv-col-body,
+  .inv-col-craft,
+  .wb-col-left,
+  .wb-col-right {
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .inv-slot-size {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+
+  .inv-slot-icon {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .wb-recipe-scroll {
+    max-height: none;
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+
+  .inv-recipe-cols {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .wb-recipe-cols {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .wb-body-grid {
+    grid-template-columns: 208px 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .furnace-body-grid {
+    grid-template-columns: 244px 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chest-body-grid,
+  .pet-body-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@container game-shell (min-width: 720px) {
+  .inv-modal-panel {
+    max-width: 636px;
+  }
+
+  .inv-unified-grid {
+    grid-template-columns: 244px 1fr;
+    gap: 0.65rem;
+  }
+
+  .inv-slot-size {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .inv-slot-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .inv-recipe-cols {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .wb-recipe-cols {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .wb-body-grid {
+    grid-template-columns: 224px 1fr;
+  }
+
+  .furnace-body-grid {
+    grid-template-columns: 256px 1fr;
+  }
+}
+
+@container game-shell (min-width: 900px) {
+  .wb-recipe-cols {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@container game-shell (max-height: 460px) {
+  .inv-modal-panel {
+    height: min(92%, 360px);
+    max-height: min(92%, 360px);
+    padding: 0.375rem !important;
+  }
+
+  .wb-modal-panel,
+  .furnace-modal-panel,
+  .chest-modal-panel {
+    height: min(94%, 372px);
+    max-height: min(94%, 372px);
+    padding: 0.375rem !important;
+  }
+
+  .inv-slot-size {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+
+  .inv-slot-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .inv-portrait-size {
+    width: 2.5rem;
+    height: 3rem;
+  }
+
+  .inv-accessories-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .char-preview-box {
+    width: 6.5rem !important;
+    height: 6.5rem !important;
+  }
+}
+
+.char-select-grid,
+.char-creator-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  overflow-y: auto;
+}
+
+@container game-shell (min-width: 520px) {
+  .char-select-grid {
+    display: grid;
+    grid-template-columns: 1fr 206px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.65rem;
+    overflow: hidden;
+  }
+
+  .char-creator-grid {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0.65rem;
+    overflow: hidden;
+  }
+}
+
+@container game-shell (min-width: 720px) {
+  .char-select-grid {
+    grid-template-columns: 1fr 224px;
+    gap: 0.85rem;
+  }
+
+  .char-creator-grid {
+    grid-template-columns: 224px 1fr;
+    gap: 0.85rem;
+  }
+}
+
+

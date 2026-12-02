@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix Falta poco",
+  "description": "Juego 2D pixel art relajante de cortar césped en una pradera infinita con relieves suaves y tienda central de mejoras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
